@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <LangVersion>latestmajor</LangVersion>
+        <Title>.Net Client for Paysafe Payment Provider</Title>
+        <Description>.NET client for the Paysafe Payments API</Description>
+        <Authors>Roman Lytvyn</Authors>
+        <PackageLicenseExpression>MIT</PackageLicenseExpression>
+        <Copyright>Roman Lytvyn @ 2026</Copyright>
+        <PackageProjectUrl>https://git.lytvyn.org/payments/api/paysafe</PackageProjectUrl>
+        <RepositoryUrl>https://git.lytvyn.org/payments/api/paysafe</RepositoryUrl>
+        <RepositoryType>GitLab</RepositoryType>
+        <PackageTags>paysafe;payments;payment-handles;customers;refunds</PackageTags>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+        <PackageIcon>paysafe.png</PackageIcon>
+        <TargetFrameworks>netstandard2.0;net10.0</TargetFrameworks>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <!-- Members without a text in the official Paysafe API description stay undocumented -->
+        <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+        <PackageReference Include="Refit" Version="8.0.0" />
+        <PackageReference Include="Refit.Newtonsoft.Json" Version="8.0.0" />
+        <PackageReference Include="PaymentProviders.Api.Core" Version="1.0.3" />
+    </ItemGroup>
+    <ItemGroup>
+        <InternalsVisibleTo Include="PaymentProviders.Api.Paysafe.UnitTests" />
+        <None Include="..\README.md" Pack="true" PackagePath="\" />
+        <None Include="paysafe.png" Pack="true" PackagePath="\" />
+    </ItemGroup>
+</Project>
