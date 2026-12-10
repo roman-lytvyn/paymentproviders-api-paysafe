@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PaymentProviders.Api.Paysaf
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PaymentProviders.Api.Paysafe.UnitTests", "PaymentProviders.Api.Paysafe.UnitTests\PaymentProviders.Api.Paysafe.UnitTests.csproj", "{37D058C0-FDB0-52A8-B211-FA885E3BA49C}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PaymentProviders.Api.Paysafe.IntegrationTests", "PaymentProviders.Api.Paysafe.IntegrationTests\PaymentProviders.Api.Paysafe.IntegrationTests.csproj", "{46D7D1DF-3C0D-40E2-A0AD-FAEF893B0EAD}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -41,6 +43,18 @@ Global
 		{37D058C0-FDB0-52A8-B211-FA885E3BA49C}.Release|x64.Build.0 = Release|Any CPU
 		{37D058C0-FDB0-52A8-B211-FA885E3BA49C}.Release|x86.ActiveCfg = Release|Any CPU
 		{37D058C0-FDB0-52A8-B211-FA885E3BA49C}.Release|x86.Build.0 = Release|Any CPU
+		{46D7D1DF-3C0D-40E2-A0AD-FAEF893B0EAD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{46D7D1DF-3C0D-40E2-A0AD-FAEF893B0EAD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{46D7D1DF-3C0D-40E2-A0AD-FAEF893B0EAD}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{46D7D1DF-3C0D-40E2-A0AD-FAEF893B0EAD}.Debug|x64.Build.0 = Debug|Any CPU
+		{46D7D1DF-3C0D-40E2-A0AD-FAEF893B0EAD}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{46D7D1DF-3C0D-40E2-A0AD-FAEF893B0EAD}.Debug|x86.Build.0 = Debug|Any CPU
+		{46D7D1DF-3C0D-40E2-A0AD-FAEF893B0EAD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{46D7D1DF-3C0D-40E2-A0AD-FAEF893B0EAD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{46D7D1DF-3C0D-40E2-A0AD-FAEF893B0EAD}.Release|x64.ActiveCfg = Release|Any CPU
+		{46D7D1DF-3C0D-40E2-A0AD-FAEF893B0EAD}.Release|x64.Build.0 = Release|Any CPU
+		{46D7D1DF-3C0D-40E2-A0AD-FAEF893B0EAD}.Release|x86.ActiveCfg = Release|Any CPU
+		{46D7D1DF-3C0D-40E2-A0AD-FAEF893B0EAD}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

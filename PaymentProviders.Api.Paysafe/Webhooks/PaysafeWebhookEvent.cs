@@ -3,7 +3,8 @@ using Newtonsoft.Json.Linq;
 
 namespace PaymentProviders.Api.Paysafe.Webhooks;
 
-/// <summary>A notification Paysafe sent.</summary>
+/// <summary>A notification Paysafe sent. Its <see cref="EventName"/> is one of <see cref="PaysafeWebhookEventNames"/>.</summary>
+[JsonConverter(typeof(PaysafeWebhookEventConverter))]
 public class PaysafeWebhookEvent
 {
 	[JsonProperty("eventName")]

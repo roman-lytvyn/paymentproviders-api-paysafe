@@ -39,4 +39,32 @@ public class WebhookTests
 	{
 		Assert.Throws<ArgumentException>(() => new PaysafeWebhookVerifier(" "));
 	}
+
+	[Test]
+	public void ReadsEveryFieldOfTheEventAndKeepsTheTimestampAsText()
+	{
+		var webhook = PaysafeWebhookVerifier.Parse("""{"eventName":"PAYMENT_COMPLETED","eventDate":"2026-12-10T08:00:00Z","type":"PAYMENT","resourceId":"p-1","attemptNumber":2,"payload":{"id":"p-1"}}""");
+
+		Assert.That(webhook.EventName, Is.EqualTo(PaysafeWebhookEventNames.PaymentCompleted));
+		Assert.That(webhook.EventDate, Is.EqualTo("2026-12-10T08:00:00Z"));
+		Assert.That(webhook.Type, Is.EqualTo("PAYMENT"));
+		Assert.That(webhook.AttemptNumber, Is.EqualTo(2));
+		Assert.That((string?)webhook.Payload!["id"], Is.EqualTo("p-1"));
+	}
+
+	[Test]
+	public void ReadsAnEventWithoutPayload()
+	{
+		var webhook = PaysafeWebhookVerifier.Parse("""{"eventName":"PAYMENT_FAILED"}""");
+
+		Assert.That(webhook.EventName, Is.EqualTo(PaysafeWebhookEventNames.PaymentFailed));
+		Assert.That(webhook.Payload, Is.Null);
+		Assert.That(webhook.AttemptNumber, Is.Null);
+	}
+
+	[Test]
+	public void RefusesABodyThatIsNotAnEvent()
+	{
+		Assert.Throws<ArgumentException>(() => PaysafeWebhookVerifier.Parse("null"));
+	}
 }
