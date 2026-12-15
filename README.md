@@ -20,7 +20,9 @@ dotnet add package PaymentProviders.Api.Paysafe
 
 ## Quick start
 
-Copy the private API key (`username:password`) from the Business Portal under *Developer → API Keys*.
+1. Sign in to the [Paysafe Business Portal](https://developer.paysafe.com/en/) and open Developer > API Keys.
+2. Copy the private API key. It is shown as `username:password`, and the client takes it as is.
+3. Create the client:
 
 ```csharp
 var paysafe = PaysafeApiClient.Create(apiKey);
