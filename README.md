@@ -38,6 +38,87 @@ else
 The client uses the test platform by default. Pass `PaysafeEnvironment.Live` as the second argument for real payments.
 On the test platform, `PaysafeRequestOptions.Simulator` forces an outcome.
 
+## Common tasks
+
+### Take a payment with a payment handle token
+
+```csharp
+var payment = await paysafe.Payments.CreateAsync(new PaymentRequest
+{
+    MerchantRefNum = $"order-{orderNumber}",
+    Amount = 4200, // in the smallest unit: 42.00
+    CurrencyCode = "USD",
+    PaymentHandleToken = token, // from the Paysafe.js checkout
+    SettleWithAuth = true
+});
+```
+
+### Look a payment up
+
+```csharp
+var payment = await paysafe.Payments.GetAsync(paymentId);
+```
+
+### Refund a settlement
+
+```csharp
+var refund = await paysafe.Refunds.CreateAsync(settlementId, new RefundRequest
+{
+    MerchantRefNum = $"refund-{orderNumber}",
+    Amount = 500
+});
+```
+
+### Store a customer
+
+```csharp
+var customer = await paysafe.Customers.CreateAsync(new CustomerRequest
+{
+    MerchantCustomerId = "customer-1",
+    FirstName = "Jane",
+    LastName = "Doe"
+});
+```
+
+## Handling responses
+
+Calls return `PaysafeResponse<T>`, or `PaysafeResponse` when Paysafe sends nothing back.
+
+| Member | Meaning |
+|---|---|
+| `IsSuccess` | `true` when Paysafe accepted the request |
+| `StatusCode` | HTTP status code of the answer |
+| `Value` | the result, `null` when the call failed |
+| `Error` | what Paysafe reported (`Code`, `Message`, `FieldErrors`), `null` when the call succeeded |
+
+```csharp
+var response = await paysafe.Payments.GetAsync(paymentId);
+
+if (!response.IsSuccess)
+    Console.WriteLine($"{response.StatusCode}: {response.Error?.Code} {response.Error?.Message}");
+```
+
+## Cancellation and client settings
+
+Every call takes an optional `CancellationToken`:
+
+```csharp
+using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+
+var payment = await paysafe.Payments.GetAsync(paymentId, cancellationToken: timeout.Token);
+```
+
+The request timeout and the base address are settings. The third argument of the constructor takes your own
+`HttpMessageHandler`, for example for a proxy:
+
+```csharp
+var paysafe = new PaysafeApiClient(new PaysafeApiSettings
+{
+    ApiKey = apiKey,
+    Timeout = TimeSpan.FromSeconds(30)
+}, innerHandler: new HttpClientHandler { Proxy = proxy });
+```
+
 ## Webhooks
 
 ```csharp
@@ -52,7 +133,39 @@ if (verifier.Verify(signatureHeader, body))
 
 `PaysafeWebhookEventNames` holds the event names Paysafe documents, the values of `EventName`.
 
-## Integration tests
+## Logging
+
+Implement [`IApiLogger`](https://git.lytvyn.org/payments/api/core/-/blob/main/PaymentProviders.Api.Core/IApiLogger.cs)
+to see every request and response:
+
+```csharp
+using PaymentProviders.Api.Core;
+
+public class ConsoleApiLogger : IApiLogger
+{
+    public Task LogAsync(ApiLogItem item)
+    {
+        Console.WriteLine($"{item.Request?.Method} {item.Request?.Uri} -> {(int?)item.Response?.StatusCode} in {item.Duration.TotalMilliseconds:F0} ms");
+        return Task.CompletedTask;
+    }
+}
+```
+
+```csharp
+var paysafe = new PaysafeApiClient(new PaysafeApiSettings { ApiKey = apiKey }, new ConsoleApiLogger());
+```
+
+> **Careful:** headers and bodies contain your API key, card data and personal data. Do not write them to logs as they
+> are.
+
+## Running the tests
+
+The unit tests need no Paysafe account:
+
+```
+dotnet test PaymentProviders.Api.Paysafe.UnitTests
+```
+
 
 The integration tests call the Paysafe test platform. Provide the private API key (`username:password`) through the
 `PAYSAFE_API_KEY` environment variable (or a JSON file with an `apiKey` member, named by `PAYSAFE_KEY_FILE`) and run:
@@ -71,4 +184,4 @@ test cannot trigger are listed with their reason in `WebhookLimits.cs`.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+[MIT](https://git.lytvyn.org/payments/api/paysafe/-/blob/main/LICENSE)

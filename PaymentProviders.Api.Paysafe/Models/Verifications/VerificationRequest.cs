@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paysafe.Transport;
 
 namespace PaymentProviders.Api.Paysafe.Models;
 
@@ -30,6 +31,6 @@ public class VerificationRequest
     [JsonProperty("paymentFacilitator")]
     public PaymentFacilitator? PaymentFacilitator { get; set; }
 
-    [JsonProperty("additionalParameters")]
-    public List<dynamic>? AdditionalParameters { get; set; }
+    [JsonProperty("additionalParameters", ItemConverterType = typeof(FlexibleStringConverter))]
+    public List<string>? AdditionalParameters { get; set; }
 }
