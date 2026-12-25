@@ -182,6 +182,12 @@ Every endpoint of the client is called, or listed with the reason in `SandboxLim
 `endpoints.txt` with one line per endpoint, and the endpoints badge above is built from it. Webhook event names that a
 test cannot trigger are listed with their reason in `WebhookLimits.cs`.
 
+## Test coverage
+
+The client is covered by unit tests only. Its endpoints were not exercised against a live sandbox, and receiving real
+webhooks was not verified, because a Paysafe sandbox account was requested, but no response has arrived. Request and response models follow the provider's published API
+specification, so expect to find differences when you run it against a real account, and please report them.
+
 ## License
 
 [MIT](https://git.lytvyn.org/payments/api/paysafe/-/blob/main/LICENSE)
